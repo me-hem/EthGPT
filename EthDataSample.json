@@ -1,0 +1,52 @@
+[
+    {
+        "instruction": "What voting strategies does EIP-225 recommend?",
+        "input": "This document EIP-225, belongs to the Core category and is classified as a Standards Track EIP",
+        "output": "Voting strategies. Reorgs can drop singleton votes, cast-and-forget is unreliable. Instead, signers can keep configurable proposals (e.g., add 0x..., drop 0x...) and randomly inject one per block they sign. This way, concurrent proposals and reorgs are eventually captured. Proposals may expire after some blocks/epochs, but shouldnt be dropped immediately after passing since they can still be reorged."
+    },
+    {
+        "instruction": "What is EIP-606? When it was created? What does it say?",
+        "input": "This document EIP-606, belongs to the Governance category and is classified as a Meta EIP",
+        "output": "Hardfork Meta (Homestead). Created 2017-04-23. This specifies the changes included in the hard fork named Homestead. Specification, Codename - Homestead; Activation - Block greater than or equal to 1150000 on Mainnet, Block greater than or equal to 494000 on Morden and Block greater than or equal to 0 on future testnets; Included EIPs - EIP-2 (Homestead Hard-fork Changes), EIP-7 (DELEGATECALL) and EIP-8 (Networking layer: devp2p Forward Compatibility Requirements for Homestead)."
+    },
+    {
+        "instruction": "What is EIP-607? When it was created? What does it say?",
+        "input": "This document EIP-607, belongs to the Governance category and is classified as a Meta EIP",
+        "output": "Hardfork Meta (Spurious Dragon). Created 2017-04-23. This specifies the changes included in the hard fork named Spurious Dragon.  Codename - Spurious Dragon; Aliases - State-clearing; Activation - Block greater than or equal to 2675000 on Mainnet, Block greater than or equal to 1885000 on Morden; Included EIPs - EIP-155 (Simple replay attack protection), EIP-160 (EXP cost increase), EIP-161 (State trie clearing) and EIP-170 (Contract code size limit)."
+    },
+    {
+        "instruction": "What problems did the original Ethereum fee market have that motivated EIP-1559?",
+        "input": "This document EIP-1559, belongs to the Core category and is classified as a Standards Track EIP",
+        "output": "Ethereum originally used a simple auction for fees: users bid gas prices, miners pick the highest bids, and included transactions pay their bid. This created inefficiencies - Volatility vs cost (fees swing wildly despite little change in actual network cost), user dealys (fixed block limits and demand spikes cause wait times without benefit), First-price inefficiency (bidders overpay, requiring complex often poor fee estimation) and Long-term instability (without block rewards, fee-only chains face selfish mining risks and instability, with no good fixes)."
+    },
+    {
+        "instruction": "How does EIP-1559 solve the fee market problems?",
+        "input": "This document EIP-1559, belongs to the Core category and is classified as a Standards Track EIP",
+        "output": "This EIP proposes a base fee that adjusts each block with network congestion: rising when gas use exceeds the target and falling when below. Changes are capped, making base fees predictable so wallets can auto-set fees reliably. Most users will rely on wallet-estimated base fees plus a small priority fee (e.g., 1 nanoeth) for miners, with an optional max fee cap. Miners only keep the priority fee, while the base fee is burned, ensuring ETH is the sole payment token, reducing MEV risks, countering inflation, and removing miner incentives to manipulate fees."
+    },
+    {
+        "instruction": "Explain High gas fees",
+        "input": "",
+        "output": "Why can gas fees get so high? High gas fees are due to the popularity of Ethereum. If there's too much demand, users must offer higher tip amounts to try and outbid other users' transactions. A higher tip can make it more likely that your transaction will get into the next block. Also, more complex smart contract apps might be doing lots of operations to support their functions, making them consume a lot of gas."
+    },
+    {
+        "instruction": "Explain Ethash",
+        "input": "",
+        "output": "Ethash was the mining algorithm that was actually used on the real Ethereum Mainnet under the now deprecated proof-of-work architecture. Ethash was effectively a new name given to a specific version of Dagger-Hashimoto after the algorithm got significantly updated, whilst still inheriting the fundamental principles of its predecessor. Ethereum Mainnet only ever used EthashDagger Hashimoto was an R&D version of the mining algorithm that was superseded before mining started on Ethereum Mainnet. More on Ethash."
+    },
+    {
+        "instruction": "Explain Bridges",
+        "input": "",
+        "output": "With the proliferation of L1 blockchains and L2 scaling solutions, alongside an ever-growing number of decentralized applications going cross-chain, the need for communication and asset movement across chains has become an essential part of network infrastructure. Different types of bridges exist to help make this possible."
+    },
+    {
+        "instruction": "Explain Need for bridges",
+        "input": "",
+        "output": "Bridges exist to connect blockchain networks. They enable connectivity and interoperability between blockchains. Blockchains exist in siloed environments, meaning there is no way for blockchains to trade and communicate with other blockchains naturally. As a result, while there could be significant activity and innovation within an ecosystem, it is limited by the lack of connectivity and interoperability with other ecosystems. Bridges offer a way for isolated blockchain environments to connect with each other. They establish a transportation route between blockchains where tokens, messages, arbitrary data, and even smart contract calls can be transferred from one chain to another."
+    },
+    {
+        "instruction": "Explain Benefits of bridges",
+        "input": "",
+        "output": "Put simply, bridges unlock numerous use cases by allowing blockchain networks to exchange data and move assets between them. Blockchains have unique strengths, weaknesses, and approaches to building applications (such as speed, throughput, costliness, etc.). Bridges help the development of the overall crypto ecosystem by enabling blockchains to leverage the innovations of each other."
+    }
+]
